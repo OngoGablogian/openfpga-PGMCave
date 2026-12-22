@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Dragon World 3 EX (ver. 100)</name>
+	<name>Dragon World 3 EX / Zhongguo Long 3 EX / Dungfong Zi Zyu 3 EX / Chuugokuryuu 3 EX (ver. 100)</name>
 	<setname>dwex</setname>
+	<year>2000</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ff06">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="Japan,Korea,Taiwan,Hong Kong,China,World,Singapore" values="1,2,3,4,5,6,7"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|dwex.zip">
+	<rom index="0" md5="1cfecca3ffaf7d9e931d887a196cff9e" address="0x30000000" zip="pgm.zip|dwex.zip">
 		<!-- SYSTEM INFO (game = GAME_DRGW3 = 10; dwex is drgw3-class hardware) -->
 		<part>0a 00</part>
 

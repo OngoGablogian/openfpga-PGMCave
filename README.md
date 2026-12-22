@@ -6,27 +6,27 @@
 
 <table>
 <tr>
-<td align="center" valign="top">
+<td align="center" valign="top" width="20%">
 <a href="Screenshots/ddpdoj.png"><img src="Screenshots/ddpdoj.png" width="130" alt="DoDonPachi Dai-Ou-Jou title screen"></a><br>
 <b>DoDonPachi<br>Dai&#8209;Ou&#8209;Jou</b><br>
 <sub><i>CAVE · 2002</i></sub>
 </td>
-<td align="center" valign="top">
+<td align="center" valign="top" width="20%">
 <a href="Screenshots/ddpdojblk.png"><img src="Screenshots/ddpdojblk.png" width="130" alt="DoDonPachi Dai-Ou-Jou Black Label title screen"></a><br>
 <b>DoDonPachi<br>Dai&#8209;Ou&#8209;Jou<br>Black Label</b><br>
 <sub><i>CAVE · 2002</i></sub>
 </td>
-<td align="center" valign="top">
+<td align="center" valign="top" width="20%">
 <a href="Screenshots/ket.png"><img src="Screenshots/ket.png" width="130" alt="Ketsui: Kizuna Jigoku Tachi title screen"></a><br>
 <b>Ketsui: Kizuna Jigoku Tachi</b><br>
 <sub><i>CAVE · 2003</i></sub>
 </td>
-<td align="center" valign="top">
+<td align="center" valign="top" width="20%">
 <a href="Screenshots/espgal.png"><img src="Screenshots/espgal.png" width="130" alt="Espgaluda title screen"></a><br>
 <b>Espgaluda</b><br>
 <sub><i>CAVE · 2003</i></sub>
 </td>
-<td align="center" valign="top">
+<td align="center" valign="top" width="20%">
 <a href="Screenshots/ddp2.png"><img src="Screenshots/ddp2.png" width="130" alt="DoDonPachi II - Bee Storm title screen"></a><br>
 <b>DoDonPachi II - Bee Storm</b><br>
 <sub><i>IGS · 2001</i></sub>
@@ -40,12 +40,12 @@
 
 - **All PGM CAVE Games, DoDonPachi II - Bee Storm, and Their Variants Are Supported**: Games are named after the MAME titles and include starting NVRAM saves.
 - **Test Mode and Reset**: Available in the core menu, which gives access to each game's test menu (autofire, difficulty, continues, and so on) and to reset the current game.
-- **NVRAM Saving**: Allows test-menu settings and high scores to be saved. This also lets DoDonPachi Dai-Ou-Jou Black Label (and its variants) boot, and keep booting after their settings are changed.
-- **Pause in Menu**: Gameplay pauses while the Pocket menu is open (can be turned off).
+- **NVRAM Saving**: Allows test-menu settings and high scores to be saved. This also lets DoDonPachi Dai-Ou-Jou Black Label (and its variants) boot.
+- **Pause in Menu**: Gameplay pauses while the Pocket menu is open (can be disabled).
 - **Pause Button**: **L** pauses and resumes the game (can be remapped in the core menu).
 - **Screen Rotation**: Includes a core menu setting to rotate the screen 90°, 180°, or 270° counter-clockwise.
 - **Loading Another Game from the Core Menu**: This now works (it used to hang on the loading screen).
-- **Simplified Loading Screen**: A white progress bar at the bottom of the screen, matching the Pocket's stock loading screen. It turns red if the game can't be loaded.
+- **Simplified Loading Screen**: A white progress bar at the bottom of the screen, similar to the Pocket's stock loading screen. It turns red if the game can't be loaded.
 - **Memories (Save States)**: Built on the MiSTer core's save-state engine, with a fix for a MiSTer bug that could break the sound after loading a state.
 - **Sleep and Wake Supported**: Quick press the power button during gameplay to put the Pocket to sleep. When woken up, the game is reloaded and the state is restored.
 - **Audio Filter**: A core menu setting with MiSTer's eight "Arcade LPF" filters (2, 4, 6 or 8 kHz, 1st or 2nd order), recalculated for the Pocket.
@@ -131,7 +131,7 @@ Download the latest `PGMCave-<version>.zip` from [Releases](../../releases) and 
 - `Platforms`
 - `Saves/igspgmcave/common`
 
-The core shows up in the menu under **IGS PGM CAVE**, and doesn't touch EmDav's cores or his IGS PolyGame Master platform.
+The core shows up in the menu under **IGS PGM CAVE**, and doesn't touch EmDav's IGS PolyGame Master cores.
 
 **Don't let the release's `Saves` replace saves already on your card**, or your settings and high scores will be lost. In Finder, choose **Skip** for those files; on Windows, choose **Skip these files**.
 
@@ -154,15 +154,15 @@ python3 pack_pgm.py <folder with your MAME ZIPs> -c
 
 | Option | What it does |
 | --- | --- |
-| `-c`, `--cave` | Only this core's games (`.rom` files only). |
+| `-c`, `--cave` | This core's games (`.rom` files only). |
 | `-o <folder>` | Write somewhere else, for example straight to your SD card. |
 | `--only ddp3 ket` | Only these sets. |
 
-Without `-c` it builds games for EmDav's PGM cores instead, not this one: every PGM game it finds in your ZIPs, as `.rom` files in `Assets/igspgm/common` (EmDav's platform), with a menu entry for each in his cores' folders. Run that way on your card (`-o`), it also moves menu entries from an earlier release into or out of `_alternatives`.
+With `-e` (`--emdav`) it builds games for EmDav's PGM cores instead: every PGM game it finds in your ZIPs, as `.rom` files in `Assets/igspgm/common` (EmDav's platform), with a menu entry for each in his cores' folders. With `-p` (`--pgm`) it builds the games for the [PGM core](https://github.com/OngoGablogian/openfpga-PGM), as `.rom` files in `Assets/pgm/common`. The options can be combined, for example `-c -p`. Run that way on your card (`-o`), it also moves menu entries from an earlier release into or out of `_alternatives`.
 
 #### Using Other MRA Tools
 
-The `.rom` files are plain MRA output: the core's headers are written into the MRAs, so the ROM builder only assembles each one and applies its `<patch>` elements. Other MRA tools build the same files. Built from the same MAME ZIPs with [mra-tools-c](https://github.com/mist-devel/mra-tools-c), they come out byte-identical to the ROM builder's. Each game's MRA comes with the core, next to its menu entry and with the same name (for example `Assets/igspgmcave/Ongo.PGMCave/Ketsui - Kizuna Jigoku Tachi (2003.01.01. Master Ver.).mra` beside its `.json`), and `ROM-SHA256.txt` in the ROM builder lists the expected SHA-256 of the main sets. A few things to know:
+The `.rom` files are plain MRA output: the core's headers are written into the MRAs, so the ROM builder only assembles each one and applies its `<patch>` elements. Other MRA tools build the same files. Built from the same MAME ZIPs with [mra-tools-c](https://github.com/mist-devel/mra-tools-c), they come out byte-identical to the ROM builder's. Each game's MRA comes with the core, next to its menu entry and with the same name (for example `Assets/igspgmcave/Ongo.PGMCave/Ketsui - Kizuna Jigoku Tachi (2003.01.01. Master Ver.).mra` beside its `.json`), and each MRA has the MD5 of the `.rom` it builds, which the ROM builder checks. A few things to know:
 
 - **File names:** each `.rom` must be named after the MRA's `<setname>` (for example `ket.rom`), since that's the file its menu entry loads. They go in `Assets/igspgmcave/common`.
 - **Patched games:** the tool must support MRA `<patch>` elements (mra-tools-c does).
@@ -192,7 +192,7 @@ The CAVE games use the PGM's type 1 protection board, and DoDonPachi II - Bee St
 - **Shared files:** `data.json`, `interact.json`, `video.json`, `input.json` and `audio.json` are shared by both bitstreams, so every data slot, menu option and input means the same thing in both.
 - **DoDonPachi II - Bee Storm's saves:** each DoDonPachi II - Bee Storm entry names its own `.sav` in slot 2. Without that, the Pocket kept the previous game's save in slot 2 when switching from a CAVE game to DoDonPachi II - Bee Storm, and quitting it overwrote that game's save.
 - **DoDonPachi II - Bee Storm's memory:** the 68000 program and the protection ARM's ROM and RAM live in CRAM0, and the sound samples in CRAM1. The CAVE games' program is in SDRAM.
-- **DoDonPachi II - Bee Storm Only:** the DoDonPachi II - Bee Storm bitstream accepts only the DoDonPachi II - Bee Storm sets. The other type 2 games in EmDav's Bee Storm core (Knights of Valour 2, Martial Masters, Dragon World 2001 and Pretty Chance) are dropped to make room for Memories, and the loading bar turns red if one is picked.
+- **DoDonPachi II - Bee Storm Only:** the DoDonPachi II - Bee Storm bitstream accepts only the DoDonPachi II - Bee Storm sets. The other type 2 games (Knights of Valour 2, Martial Masters, Dragon World 2001 and Pretty Chance) are dropped to make room for Memories, and the loading bar turns red if one is picked.
 
 ## NVRAM Saving
 
@@ -227,7 +227,7 @@ The Pocket's **Memories** save and load the whole machine with the MiSTer core's
 - **Work RAM:** it lives in the Pocket's SRAM rather than block RAM, so save-state accesses go through the SRAM controller's own port instead of MiSTer's block-RAM adaptor. Loading a state also loads its high scores and settings, which then reach the `.sav` file.
 - **Fitting it in:** the save logic is large for the Pocket's FPGA, so each bitstream sheds what its games never use: the IGS022, IGS025 and ASIC3 protection chips (other PGM games) are kept out of the save logic so synthesis still removes them, as is the protection ARM's second shared-RAM chip (type 3 boards only, saved as zeros); the CAVE bitstream accepts only Ketsui, Espgaluda and DoDonPachi Dai-Ou-Jou (plus the unprotected plain PGM board of the Dai-Ou-Jou location test), and the DoDonPachi II - Bee Storm bitstream only its own sets, so the other games' ROM decryption and fixes are dropped; the loading screen is just a progress bar (the debug readouts are gone); and both are synthesized for area (`OPTIMIZATION_TECHNIQUE AREA`, `BALANCED` mode) instead of EmDav's `AGGRESSIVE PERFORMANCE`. To keep timing that way, the SDRAM controller maps the video and sound fetch addresses as it serves them (giving those 50 MHz paths two 100 MHz periods instead of one) and checks for an overdue refresh a clock ahead, and the protection ROM cache keeps its valid bits in its tag RAM instead of a 512-entry register array (in DoDonPachi II - Bee Storm it also clears them at every reset, since another version from the menu brings a different internal ROM). CRAM0's outputs (and in DoDonPachi II - Bee Storm CRAM1's, for the sound samples) are driven from registers in the FPGA's I/O cells, so their timing to the pins is the same in every build; the accesses take the same number of clocks as before.
 - **Z80:** the Z80 is the MiSTer core's `tv80_auto_ss.sv` (the tv80 with generated savestate access, built with `USE_AUTO_SS`), as on MiSTer; the plain tv80 has no way to save its registers.
-- **Files** (in `cave/` and `beestorm/`): `src/fpga/core/pgm_savestate.sv` (bridge side, CRAM0 copy, Pocket commands), `src/fpga/core/pgm_work_sram.sv` (work RAM port), `vendor/pgm/rtl/PGM.sv`, `igs027a.sv` and `system_consts.sv` (save logic trimmed to each bitstream's hardware), `vendor/pgm/rtl/tv80_auto_ss.sv` (Z80).
+- **Files** (in `src/cave/` and `src/beestorm/`): `src/fpga/core/pgm_savestate.sv` (bridge side, CRAM0 copy, Pocket commands), `src/fpga/core/pgm_work_sram.sv` (work RAM port), `vendor/pgm/rtl/PGM.sv`, `igs027a.sv` and `system_consts.sv` (save logic trimmed to each bitstream's hardware), `vendor/pgm/rtl/tv80_auto_ss.sv` (Z80).
 
 ## Loading Games
 
@@ -235,12 +235,12 @@ The core asks the Pocket for the game's `.rom` itself (a deferred data slot), st
 
 ## Building
 
-The repository holds one folder per bitstream: `cave/` (the CAVE games) and `beestorm/` (DoDonPachi II - Bee Storm), each with its own `src`, `vendor` and `sim`. `dist/` holds the shared Pocket files, and `tools/` the ROM builder and build scripts. The GitHub Actions workflow builds both bitstreams in parallel with Quartus Prime Lite 23.1std, checks timing at all four corners (trying further fitter seeds if needed, and remembering the last one that passed), and packs both into one zip; pushing a tag that matches `core.json`'s version (for example `v0.1.0`) makes the release.
+The repository holds one folder per bitstream in `src/`: `src/cave/` (the CAVE games) and `src/beestorm/` (DoDonPachi II - Bee Storm), each with its own `src`, `vendor` and `sim`. `dist/` holds the shared Pocket files, and `tools/` the ROM builder and build scripts. The GitHub Actions workflow builds both bitstreams in parallel with Quartus Prime Lite 23.1std, checks timing at all four corners (trying further fitter seeds if needed, and remembering the last one that passed), and packs both into one zip; pushing a tag that matches `core.json`'s version (for example `v0.1.0`) makes the release.
 
 ## Credits
 
 - **Martin Donlon** for the original [IGS PolyGame Master core for MiSTer FPGA](https://github.com/MiSTer-devel/Arcade-IGSPGM_MiSTer). Based on commit [6f757e42779a93e940134018c25f08aafaf95b93](https://github.com/MiSTer-devel/Arcade-IGSPGM_MiSTer/commit/6f757e42779a93e940134018c25f08aafaf95b93).
-- **EmDav** for [porting the MiSTer core to the Analogue Pocket](https://github.com/emdavfpga-code/openFPGA-PolyGameMaster). This fork is based on that work.
+- **EmDav (with wolf)** for [porting the MiSTer core to the Analogue Pocket](https://github.com/emdavfpga-code/openFPGA-PolyGameMaster). This fork is based on that work.
 - **MiSTer FPGA Project** for their [Low-Pass Filters](https://github.com/MiSTer-devel/Filters_MiSTer).
 - **ikotsu** for the [DoDonPachi Dai-Ou-Jou Black Label](https://ikotsu.blogspot.com/2012/05/dodonpachi-doj-black-label-save-hack.html), [Ketsui](https://ikotsu.blogspot.com/2012/08/ketsui-save-hack.html) and [Espgaluda](https://ikotsu.blogspot.com/2015/01/espgaluda-save-hack.html) high-score save hacks.
 - **retromeister** for [DoDonPachi Dai-Ou-Jou - Blue Label Arrange](https://retro-meister.github.io/ddpdoj-blue-label/).

@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Oriental Legend (ver. 126)</name>
+	<name>Oriental Legend / Xiyou Shi E Zhuan (ver. 126)</name>
 	<setname>orlegend</setname>
+	<year>1997</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ff00">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="World,World (duplicate),Korea,China" values="0,1,2,3"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|orlegend.zip">
+	<rom index="0" md5="5f55e0c1b8fb88277e88dc790888ed41" address="0x30000000" zip="pgm.zip|orlegend.zip">
 		<!-- REGION_BIOS_PROG_ROM  = 00 -->
 
 		<!-- REGION_BIOS_TILE_ROM  = 01 -->

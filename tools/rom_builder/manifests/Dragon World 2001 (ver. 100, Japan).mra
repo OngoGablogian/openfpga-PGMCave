@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Dragon World 2001 (ver. 100, Japan)</name>
+	<name>Chuugokuryuu 2001 [Dragon World 2001] (V100 02/21/01 16:05:16, Japan)</name>
 	<setname>dw2001</setname>
+	<year>2001</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|dw2001.zip">
+	<rom index="0" md5="5ee28776495d6eb2dc1d440b30651b9a" address="0x30000000" zip="pgm.zip|dw2001.zip">
 		<!-- SYSTEM INFO (game = GAME_DW2001 = 17) -->
 		<part>11 00</part>
 

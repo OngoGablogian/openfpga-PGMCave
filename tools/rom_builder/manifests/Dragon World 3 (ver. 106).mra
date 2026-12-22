@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Dragon World 3 (ver. 106)</name>
+	<name>Dragon World 3 / Zhongguo Long 3 / Dungfong Zi Zyu 3 / Chuugokuryuu 3 Special (ver. 106)</name>
 	<setname>drgw3</setname>
+	<year>1998</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ff06">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="Japan,Korea,Taiwan,Hong Kong,China,World,Singapore" values="1,2,3,4,5,6,7"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|drgw3.zip">
+	<rom index="0" md5="e7d57f1efe3152900dc1f786d329aa40" address="0x30000000" zip="pgm.zip|drgw3.zip">
 		<!-- REGION_CART_PROG_ROM = 03 / CART_TILE = 04 / CART_MUSIC = 05 -->
 
 		<!-- REGION_CART_A_ROM = 06 / CART_B_ROM = 07 / IGS022_ROM = 08 -->

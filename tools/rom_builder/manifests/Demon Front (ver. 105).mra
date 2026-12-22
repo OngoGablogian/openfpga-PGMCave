@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Demon Front (ver. 105)</name>
+	<name>Demon Front / Moyu Zhanxian (68k label V105, ROM M105XX 08/05/02) (ARM label V105, ROM 08/05/02 S105XX)</name>
 	<setname>dmnfrnt</setname>
+	<year>2002</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|dmnfrnt.zip">
+	<rom index="0" md5="bf3cff48a4006760b67742792a244f90" address="0x30000000" zip="pgm.zip|dmnfrnt.zip">
 		<!-- SYSTEM INFO (game = GAME_DMNFRNT = 19) -->
 		<part>13 00</part>
 

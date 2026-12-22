@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Dragon World 3 (ver. 105)</name>
+	<name>Dragon World 3 / Zhongguo Long 3 / Dungfong Zi Zyu 3 / Chuugokuryuu 3 Special (ver. 105)</name>
 	<setname>drgw3105</setname>
+	<year>1998</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ff06">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="Japan,Korea,Taiwan,Hong Kong,China,World,Singapore" values="1,2,3,4,5,6,7"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|drgw3.zip|drgw3105.zip">
+	<rom index="0" md5="4e731046fb93ed193a3a6997316e679e" address="0x30000000" zip="pgm.zip|drgw3.zip|drgw3105.zip">
 		<!-- REGION_CART_PROG_ROM = 03 / CART_TILE = 04 / CART_MUSIC = 05 -->
 
 		<!-- REGION_CART_A_ROM = 06 / CART_B_ROM = 07 / IGS022_ROM = 08 -->
@@ -26,15 +28,15 @@
 
 		<!-- BIOS PROG -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 
 		<!-- BIOS TILE -->
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 
 		<!-- BIOS MUSIC -->
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (two ROM_LOAD16_BYTE: u13=even/high, u12=odd/low).
 		     Interleave output bytes = [u12(map01), u13(map10)]; the region's

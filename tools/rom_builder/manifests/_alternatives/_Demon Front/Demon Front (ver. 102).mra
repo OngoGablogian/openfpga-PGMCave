@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Demon Front (ver. 102)</name>
+	<name>Demon Front / Moyu Zhanxian (68k label V102, ROM M102XX 06/19/02) (ARM label V102, ROM 05/24/02 S101XX)</name>
 	<setname>dmnfrnt102</setname>
+	<year>2002</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,17 +17,17 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|dmnfrnt.zip|dmnfrnt102.zip">
+	<rom index="0" md5="eae997c2c29e39e5f989bfd20488bf0b" address="0x30000000" zip="pgm.zip|dmnfrnt.zip|dmnfrnt102.zip">
 		<!-- SYSTEM INFO (game = GAME_DMNFRNT = 19) -->
 		<part>13 00</part>
 
 		<!-- BIOS PROG / TILE / MUSIC -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (ROM_LOAD16_WORD_SWAP, plaintext) -->
 		<part>03 00200000 00100000</part>

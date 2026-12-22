@@ -1,9 +1,11 @@
 <misterromdescription>
 	<name>Ketsui - Kizuna Jigoku Tachi (2003.01.01. SAVEFIX VER)</name>
 	<setname>keths</setname>
+	<year>2012</year>
+	<manufacturer>hack (ikotsu)</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>vertical (ccw)</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|ket.zip">
+	<rom index="0" md5="acf0f7451ecf0ae77397eeba27e56d99" address="0x30000000" zip="pgm.zip|ket.zip">
 		<!-- SYSTEM INFO (game id = 22) -->
 		<part>16 00</part>
 
@@ -103,7 +105,7 @@
 		<patch offset="0x004DFCE2">06 6B 06 B7 88 98 88 2E</patch>
 		<patch offset="0x004E41FC">32 2C 3F C4 2F 2B 39 35</patch>
 	</rom>
-	<rom index="8" zip="pgm.zip|ket.zip">
+	<rom index="8" md5="075fdd82a0e9fe0719eac482f3744b06" zip="pgm.zip|ket.zip">
 		<part name="ket_defaults.nv" crc="3ca892d8"/>
 	</rom>
 	<nvram index="8" size="131072"/>

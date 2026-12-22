@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Knights of Valour 2 (ver. 104, 102, 100HK)</name>
+	<name>Knights of Valour 2 / Sanguo Zhan Ji 2 / Sangoku Senki 2 (ver. 104, 102, 100HK)</name>
 	<setname>kov2104</setname>
+	<year>2000</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="China,Taiwan,Japan (Alta),Korea,Hong Kong,World,Untouched" values="0,1,2,3,4,5,255"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|kov2.zip|kov2104.zip">
+	<rom index="0" md5="3a5242b7e109d419ad991e9c869d0b2a" address="0x30000000" zip="pgm.zip|kov2.zip|kov2104.zip">
 		<!-- REGION_BIOS_PROG_ROM  = 00 -->
 
 		<!-- REGION_BIOS_TILE_ROM  = 01 -->
@@ -44,15 +46,15 @@
 
 		<!-- BIOS PROG -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 
 		<!-- BIOS TILE -->
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 
 		<!-- BIOS MUSIC -->
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (ROM_LOAD16_WORD_SWAP, plaintext) -->
 		<part>03 00400000 00100000</part>

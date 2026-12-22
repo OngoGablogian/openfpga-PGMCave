@@ -1,9 +1,11 @@
 <misterromdescription>
 	<name>DoDonPachi Dai-Ou-Jou (Japan, 2002.04.05 Master Ver, location test)</name>
 	<setname>ddpdojp</setname>
+	<year>2002</year>
+	<manufacturer>Cave (AMI license)</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>vertical</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|ddpdojp.zip|ddp3.zip">
+	<rom index="0" md5="d50fa932db8cbd512a231296d1130281" address="0x30000000" zip="pgm.zip|ddpdojp.zip|ddp3.zip">
 		<!-- SYSTEM INFO (game id = 0): location test board, plain PGM with no protection
 		     ASIC and an unencrypted 4 MiB program (MAME: pgm / init_pgm) -->
 		<part>00 00</part>
@@ -102,7 +104,7 @@
 		</part>
 		<part repeat="15792">00</part>
 	</rom>
-	<rom index="8" zip="pgm.zip|ddpdojp.zip|ddp3.zip">
+	<rom index="8" md5="a4680e5954acf7666f9125e68dd9f89d" zip="pgm.zip|ddpdojp.zip|ddp3.zip">
 		<part name="ddp3_defaults.nv" crc="571e96c0"/>
 	</rom>
 	<nvram index="8" size="131072"/>

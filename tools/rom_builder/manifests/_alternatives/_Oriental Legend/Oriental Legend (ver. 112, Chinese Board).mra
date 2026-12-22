@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Oriental Legend (ver. 112, Chinese Board)</name>
+	<name>Oriental Legend / Xiyou Shi E Zhuan (ver. 112, Chinese Board)</name>
 	<setname>orlegendc</setname>
+	<year>1997</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ff00">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="World,World (duplicate),Korea,China" values="0,1,2,3"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|orlegend.zip|orlegendc.zip">
+	<rom index="0" md5="7e354c8c807ef352b2745d8582c2cee0" address="0x30000000" zip="pgm.zip|orlegend.zip|orlegendc.zip">
 		<!-- REGION_BIOS_PROG_ROM  = 00 -->
 
 		<!-- REGION_BIOS_TILE_ROM  = 01 -->
@@ -38,15 +40,15 @@
 
 		<!-- BIOS PROG -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 
 		<!-- BIOS TILE -->
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 
 		<!-- BIOS MUSIC -->
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG -->
 		<part>03 00200000 00100000</part>

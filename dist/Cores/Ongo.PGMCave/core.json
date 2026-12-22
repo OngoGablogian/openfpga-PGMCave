@@ -9,8 +9,8 @@
       "description": "PGM CAVE shmups: DoDonPachi DOJ, Ketsui, Espgaluda and DDP II.",
       "author": "Ongo",
       "url": "https://github.com/OngoGablogian/openfpga-PGMCave",
-      "version": "0.1.1",
-      "date_release": "2026-12-17"
+      "version": "0.1.2",
+      "date_release": "2026-12-22"
     },
     "framework": {
       "target_product": "Analogue Pocket",

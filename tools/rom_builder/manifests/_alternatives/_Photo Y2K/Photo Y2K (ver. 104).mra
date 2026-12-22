@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Photo Y2K (ver. 104)</name>
+	<name>Photo Y2K / Chaoji Bi Yi Bi / Dajia Lai Zhao Cha / Real and Fake (ver. 104)</name>
 	<setname>photoy2k104</setname>
+	<year>1999</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="Taiwan,China,Japan (Alta),World,Korea,Hong Kong,Untouched" values="0,1,2,3,4,5,255"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|photoy2k.zip|photoy2k104.zip">
+	<rom index="0" md5="6c28bd9babbf29d7054a854a15c07c58" address="0x30000000" zip="pgm.zip|photoy2k.zip|photoy2k104.zip">
 		<!-- REGION_CART_PROG_ROM=03 TILE=04 MUSIC=05 A=06 B=07 IGS027_IROM=09 -->
 
 		<!-- SYSTEM INFO (game = GAME_PHOTOY2K = 12) -->
@@ -24,15 +26,15 @@
 
 		<!-- BIOS PROG -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 
 		<!-- BIOS TILE -->
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 
 		<!-- BIOS MUSIC -->
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (ROM_LOAD16_WORD_SWAP, decrypted in RTL) -->
 		<part>03 00200000 00100000</part>

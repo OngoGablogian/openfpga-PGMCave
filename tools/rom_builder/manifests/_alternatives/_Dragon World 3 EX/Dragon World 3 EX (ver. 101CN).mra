@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Dragon World 3 EX (ver. 101CN)</name>
+	<name>Dragon World 3 EX / Zhongguo Long 3 EX / Dungfong Zi Zyu 3 EX / Chuugokuryuu 3 EX (ver. 101CN)</name>
 	<setname>dwex101cn</setname>
+	<year>2001</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ff06">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,21 +18,21 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="Japan,Korea,Taiwan,Hong Kong,China,World,Singapore" values="1,2,3,4,5,6,7"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|dwex101cn.zip|dwex.zip">
+	<rom index="0" md5="22d625e4607966cc32bc84636ef05ec4" address="0x30000000" zip="pgm.zip|dwex101cn.zip|dwex.zip">
 		<!-- SYSTEM INFO (game = GAME_DRGW3 = 10; dwex is drgw3-class hardware) -->
 		<part>0a 00</part>
 
 		<!-- BIOS PROG -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 
 		<!-- BIOS TILE -->
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 
 		<!-- BIOS MUSIC -->
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (two ROM_LOAD16_BYTE: u13=even/high, u12=odd/low).
 		     Interleave output bytes = [u12(map01), u13(map10)]; the region's

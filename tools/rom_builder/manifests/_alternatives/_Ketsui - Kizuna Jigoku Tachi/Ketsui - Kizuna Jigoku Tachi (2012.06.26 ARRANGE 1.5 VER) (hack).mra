@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Ketsui - Kizuna Jigoku Tachi (2012.06.26 ARRANGE 1.5 VER) (hack)</name>
+	<name>Ketsui: Kizuna Jigoku Tachi (2012/06/26 ARRANGE 1.5 VER) (hack)</name>
 	<setname>ketarr15</setname>
+	<year>2012</year>
+	<manufacturer>hack (trap15)</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>vertical</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,21 +17,21 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|ketarr15.zip|ket.zip">
+	<rom index="0" md5="7b10d1c2d6ca0a984628d5c33f68364b" address="0x30000000" zip="pgm.zip|ketarr15.zip|ket.zip">
 		<!-- SYSTEM INFO (game id = 22) -->
 		<part>16 00</part>
 
 		<!-- BIOS PROG (unused by the game; cart_prog_base=0) -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 
 		<!-- BIOS TILE -->
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 
 		<!-- BIOS MUSIC -->
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (68k, encrypted; decrypted in RTL) -->
 		<part>03 00200000 00000000</part>
@@ -95,7 +97,7 @@
 		</part>
 		<part repeat="15792">00</part>
 	</rom>
-	<rom index="8" zip="pgm.zip|ketarr15.zip|ket.zip">
+	<rom index="8" md5="075fdd82a0e9fe0719eac482f3744b06" zip="pgm.zip|ketarr15.zip|ket.zip">
 		<part name="ket_defaults.nv" crc="3ca892d8"/>
 	</rom>
 	<nvram index="8" size="131072"/>

@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Knights of Valour Super Heroes (ver. 104, CN)</name>
+	<name>Knights of Valour Super Heroes / Sanguo Zhan Ji Fengyun Zaiqi / Sangoku Senki Super Heroes (ver. 104, CN)</name>
 	<setname>kovsh</setname>
+	<year>1999</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="China,Taiwan,Japan (Alta),Korea,Hong Kong,World,Untouched" values="0,1,2,3,4,5,255"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|kovsh.zip">
+	<rom index="0" md5="1acc94303234e228c882095b3973aa93" address="0x30000000" zip="pgm.zip|kovsh.zip">
 		<!-- REGION_BIOS_PROG_ROM  = 00 -->
 
 		<!-- REGION_BIOS_TILE_ROM  = 01 -->

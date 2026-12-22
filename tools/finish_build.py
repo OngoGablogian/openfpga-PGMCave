@@ -19,7 +19,7 @@ CORE_DIR = os.path.join(ROOT, "dist", "Cores", "Ongo.PGMCave")
 SOURCE = sys.argv[1] if len(sys.argv) == 2 else None
 if SOURCE not in BITSTREAMS:
     sys.exit("usage: finish_build.py " + "|".join(BITSTREAMS))
-REPORTS = os.path.join(ROOT, SOURCE, "src", "fpga", "output_files")
+REPORTS = os.path.join(ROOT, "src", SOURCE, "src", "fpga", "output_files")
 HEADER = "model\ttemperature_c\tvoltage_mv\tcheck\tclock\tslack_ns\tendpoint_tns_ns"
 KINDS = {"setup", "hold", "recovery", "removal", "mpw"}
 

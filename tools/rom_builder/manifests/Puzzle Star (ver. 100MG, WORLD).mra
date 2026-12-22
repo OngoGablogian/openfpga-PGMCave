@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Puzzle Star (ver. 100MG, WORLD)</name>
+	<name>Puzzle Star / Mohuan Xingzuo (ver. 100MG, 09/30/99 build)</name>
 	<setname>puzlstar</setname>
+	<year>1999</year>
+	<manufacturer>IGS (Metro license)</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ff05">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,7 +18,7 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="China,Taiwan,Japan (Alta),Korea,Hong Kong,World" values="0,1,2,3,4,5"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|puzlstar.zip">
+	<rom index="0" md5="214deb0ee4f3779db2853af70cebc641" address="0x30000000" zip="pgm.zip|puzlstar.zip">
 		<!-- REGION_BIOS_PROG_ROM  = 00 -->
 		<!-- REGION_BIOS_TILE_ROM  = 01 -->
 		<!-- REGION_BIOS_MUSIC_ROM = 02 -->

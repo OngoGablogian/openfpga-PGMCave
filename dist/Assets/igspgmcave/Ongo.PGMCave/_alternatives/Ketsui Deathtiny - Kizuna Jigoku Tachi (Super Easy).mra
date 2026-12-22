@@ -1,9 +1,11 @@
 <misterromdescription>
 	<name>Ketsui Deathtiny - Kizuna Jigoku Tachi (Super Easy)</name>
 	<setname>ketps4se</setname>
+	<year>2018</year>
+	<manufacturer>M2 (Cave license)</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>vertical (ccw)</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|ket1.zip|ket.zip">
+	<rom index="0" md5="4a3117a97a44b90b0b80a84293c52276" address="0x30000000" zip="pgm.zip|ket1.zip|ket.zip">
 		<!-- SYSTEM INFO (game id = 22) -->
 		<part>16 00</part>
 
@@ -596,7 +598,7 @@
 		<patch offset="0x0055E076">7A 0D 7D DF 7D 9B 07 64 7A</patch>
 		<patch offset="0x0055E0A0">7A 03 E1 59 7D 97 05 5C 78</patch>
 	</rom>
-	<rom index="8" zip="pgm.zip|ket.zip">
+	<rom index="8" md5="075fdd82a0e9fe0719eac482f3744b06" zip="pgm.zip|ket.zip">
 		<part name="ket_defaults.nv" crc="3ca892d8"/>
 	</rom>
 	<nvram index="8" size="131072"/>

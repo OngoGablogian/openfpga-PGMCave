@@ -140,7 +140,7 @@ jobs:
       - name: Restore last passing fitter seed
         uses: actions/cache/restore@v5
         with:
-          path: ${{ matrix.core }}/.fit-seed
+          path: src/${{ matrix.core }}/.fit-seed
           key: fit-seed-${{ matrix.core }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: fit-seed-${{ matrix.core }}-
 
@@ -153,7 +153,7 @@ jobs:
       - name: Save passing fitter seed
         uses: actions/cache/save@v5
         with:
-          path: ${{ matrix.core }}/.fit-seed
+          path: src/${{ matrix.core }}/.fit-seed
           key: fit-seed-${{ matrix.core }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - uses: actions/upload-artifact@v6
@@ -168,9 +168,9 @@ jobs:
         with:
           name: quartus-reports-${{ matrix.core }}
           path: |
-            ${{ matrix.core }}/src/fpga/output_files/*.summary
-            ${{ matrix.core }}/src/fpga/output_files/*.rpt
-            ${{ matrix.core }}/src/fpga/output_files/*.tsv
+            src/${{ matrix.core }}/src/fpga/output_files/*.summary
+            src/${{ matrix.core }}/src/fpga/output_files/*.rpt
+            src/${{ matrix.core }}/src/fpga/output_files/*.tsv
           if-no-files-found: ignore
 
   package:

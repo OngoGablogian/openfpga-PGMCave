@@ -1,9 +1,11 @@
 <misterromdescription>
 	<name>DoDonPachi Dai-Ou-Jou Black Label (2011.03.03 CONVERSION+)</name>
 	<setname>ddpdojblkp</setname>
+	<year>2012</year>
+	<manufacturer>hack (ikotsu)</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>vertical</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|ddpdojblkb.zip|ddp3.zip">
+	<rom index="0" md5="551d0c0253fd4889f3f3d50a2db215aa" address="0x30000000" zip="pgm.zip|ddpdojblkb.zip|ddp3.zip">
 		<!-- SYSTEM INFO (game id = 24) -->
 		<part>18 00</part>
 
@@ -25,11 +27,11 @@
 
 		<!-- BIOS TILE -->
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 
 		<!-- BIOS MUSIC -->
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (68k, encrypted; decrypted in RTL) -->
 		<part>03 00200000 00100000</part>
@@ -109,7 +111,7 @@
 		<patch offset="0x00649024">16 10 D0 3A 41 E8 E1 66 10 68 67 26 E8 44 3B 88 87 FC 12 A9 34 68 EA A2 AF E3 8F 0E 12 F0 EB FF EB C4 B5 8C 7A 1E 68 91 68 04 69 0A 90 19 E8 27 57 6F 6B 92 7B A9 D2 1E 4E A2 DF AA 78 BE 6A 1C 6B 8E EB 30 10 33 C5 0C E9 F1 50 03 CC 41 6B EA F8 5D EB 72 EA D9 EB 62 12 1E 6A 6B 2F F0 EB 6B FB 78 50 02 CC 72 5D 15 E6 4C E9 40 E9 50 EB 37 10 B9 C7 9D E3 DD 52 4B CE 7E 69 4C E4 9E EA F0 EA 15 69 43 90 7E E0 77 FB C3 69 F9 79 48 D8 71 44 F1 DF A8 64 FF 62 1A 63 3B 69 A3 92 29 4F DF 67 96 D0 C9 4C FF E3 E9 14 AB</patch>
 		<patch offset="0x00649126">67 9B D0 20 4C E3 F3 D3 69 DC D0 76 4A C7 59 08 6B 5C 6F 84 6B 77 6F C1 6A 8F AA 2D EB 6E EB 5A 1C 79</patch>
 	</rom>
-	<rom index="8" zip="pgm.zip|ddpdojblkb.zip|ddp3.zip">
+	<rom index="8" md5="339072ce06128033176ea185e0885322" zip="pgm.zip|ddpdojblkb.zip|ddp3.zip">
 		<part name="ddp3blk_defaults.nv" crc="a1651904"/>
 	</rom>
 	<nvram index="8" size="131072"/>

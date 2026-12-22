@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Linux build of one of the core's bitstreams, run inside an ubuntu:22.04
 # container by .github/workflows/build.yml. The argument names the source
-# folder (cave or beestorm) and the bitstream it produces. Like Build.ps1: map,
+# folder under src/ (cave or beestorm) and the bitstream it produces. Like Build.ps1: map,
 # then fit and a fresh quartus_sta per timing corner (<core>/tools/
 # Check-Corner.tcl), retrying the fit with the next seed in FIT_SEEDS if timing
 # fails, then asm, and the final checks and bit-reversal in tools/finish_build.py.
@@ -34,8 +34,8 @@ quartus_sh --version | head -n 3
 # passes again, which saves a whole fit. Then the rest of 1 2 3 in order.
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CORE="${1:?usage: ci-build.sh cave|beestorm}"
-[ -d "$ROOT/$CORE/src/fpga" ] || { echo "No source folder $CORE/src/fpga" >&2; exit 1; }
-SEED_FILE="$ROOT/$CORE/.fit-seed"
+[ -d "$ROOT/src/$CORE/src/fpga" ] || { echo "No source folder src/$CORE/src/fpga" >&2; exit 1; }
+SEED_FILE="$ROOT/src/$CORE/.fit-seed"
 if [ -z "${FIT_SEEDS:-}" ]; then
     FIT_SEEDS="1 2 3"
     last=$(tr -dc '0-9' < "$SEED_FILE" 2>/dev/null || true)
@@ -46,7 +46,7 @@ if [ -z "${FIT_SEEDS:-}" ]; then
     fi
 fi
 
-cd "$ROOT/$CORE/src/fpga"
+cd "$ROOT/src/$CORE/src/fpga"
 echo "::group::quartus_map"
 quartus_map ap_core
 echo "::endgroup::"

@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>Ketsui - Kizuna Jigoku Tachi (2003.01.01. Master Ver.)</name>
+	<name>Ketsui: Kizuna Jigoku Tachi (2003/01/01. Master Ver.)</name>
 	<setname>ket</setname>
+	<year>2002</year>
+	<manufacturer>Cave (AMI license)</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>vertical (ccw)</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|ket.zip">
+	<rom index="0" md5="da4c888f8b33ae4a2db368a08553d485" address="0x30000000" zip="pgm.zip|ket.zip">
 		<!-- SYSTEM INFO (game id = 22) -->
 		<part>16 00</part>
 
@@ -95,7 +97,7 @@
 		</part>
 		<part repeat="15792">00</part>
 	</rom>
-	<rom index="8" zip="pgm.zip|ket.zip">
+	<rom index="8" md5="075fdd82a0e9fe0719eac482f3744b06" zip="pgm.zip|ket.zip">
 		<part name="ket_defaults.nv" crc="3ca892d8"/>
 	</rom>
 	<nvram index="8" size="131072"/>

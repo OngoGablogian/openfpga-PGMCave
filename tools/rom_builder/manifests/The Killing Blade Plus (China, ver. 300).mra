@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>The Killing Blade Plus (China, ver. 300)</name>
+	<name>The Killing Blade Plus / Ao Jian Kuang Dao Jiaqiang Ban (China, ver. 300)</name>
 	<setname>killbldp</setname>
+	<year>2005</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|killbldp.zip">
+	<rom index="0" md5="3e5d3b7db483de3a15cec22029bf8377" address="0x30000000" zip="pgm.zip|killbldp.zip">
 		<!-- SYSTEM INFO (game id = 25) -->
 		<part>19 00</part>
 

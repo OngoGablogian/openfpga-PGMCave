@@ -1,9 +1,11 @@
 <misterromdescription>
 	<name>DoDonPachi - Feng Bao (Taiwan, ver. 102)</name>
 	<setname>ddp2t</setname>
+	<year>2001</year>
+	<manufacturer>IGS</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>vertical</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,17 +17,17 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|ddp2.zip|ddp2t.zip">
+	<rom index="0" md5="38bee735adcb41aa5f4cc619c8470dd1" address="0x30000000" zip="pgm.zip|ddp2.zip|ddp2t.zip">
 		<!-- SYSTEM INFO (game = GAME_DDP2 = 15) -->
 		<part>0f 00</part>
 
 		<!-- BIOS PROG / TILE / MUSIC -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (ROM_LOAD16_WORD_SWAP, plaintext) -->
 		<part>03 00200000 00100000</part>

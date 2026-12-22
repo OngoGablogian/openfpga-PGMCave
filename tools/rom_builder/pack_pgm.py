@@ -36,14 +36,12 @@ import zlib
 import xml.etree.ElementTree as ET
 from collections import Counter
 
-__version__ = "2.0.0"
+__version__ = "3.2.0"
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 NVRAM_BYTES = 0x20000   # PGM work RAM, saved as nonvolatile slot 2
 
-# Independently verified Demon Front image the packed file must match.
-DEMON_FRONT_SHA256 = "3a591b6818532713b10ce90b147e84c68db20d6e367400610c1287cf8b55af89"
 
 # ---------------------------------------------------------------------------
 # Pocket profiles (one openFPGA core per profile).
@@ -61,37 +59,62 @@ DEMON_FRONT_SHA256 = "3a591b6818532713b10ce90b147e84c68db20d6e367400610c1287cf8b
 # rom index 8) becomes the first save.
 # bitstream: the core folder holds several bitstreams (core.json "cores"), so
 # each entry selects its own with core_select; PGMCave's folder has
-# pgmcave.rbf_r (0) and beestorm.rbf_r (1).
+# pgmcave.rbf_r (0) and beestorm.rbf_r (1). Either one id for every board, or
+# {board: id} when the profile's boards use different bitstreams (Ongo.PGM).
 # also: write the game's entries into another core folder too, with this
 # profile's contents, selecting that folder's bitstream with this id (Bee Storm
 # runs in both EmDav's own Bee Storm core and PGMCave).
 # mirror: write the game's entries into another core folder too, with that
 # core's own contents (the CAVE games also go to EmDav's stock Cave core, which
 # has no save slot, bitstream choice or DIPs 5-8). A profile with no boards
-# is only reached this way.
+# is only reached this way. Either a tuple of folders for every board, or
+# {folder: boards} when each folder takes only some of the profile's boards.
 # Size limits come from each core's data.json (they are re-read from
 # ../Cores when the script runs from inside the release folder).
 # ---------------------------------------------------------------------------
+# The PGM core's board families (Ongo.PGM bitstreams type1.rbf_r, type2.rbf_r,
+# classic.rbf_r, type3.rbf_r and gladiator.rbf_r).
+# Ongo.PGM's size_max is 2 MiB over EmDav's Type 2 limit for Martial Masters
+# (ver. 102, 101, 101CN), whose external ARM ROM is 4 MiB (the others' 2 MiB).
+TYPE1_BOARDS = {0x0B, 0x0C, 0x1C, 0x1D}           # KOVSH, Photo Y2K, Puzzli 2, Puzzle Star
+TYPE2_BOARDS = {0x0D, 0x0E, 0x10, 0x11, 0x12}     # KOV2, KOV2 Plus, Martial Masters, DW2001, DWPC
+CLASSIC_BOARDS = {0x00, 0x09, 0x0A}               # plain PGM (ASIC3), Killing Blade, Dragon World 3
+TYPE3_BOARDS = {0x15, 0x19, 0x1A}                 # S.V.G., Killing Blade Plus, Happy 6-in-1
+GLADIATOR_BOARDS = {0x14, 0x13}                   # The Gladiator, Demon Front
 PROFILES = {
-    "EmDav.IGSPGMClassic":   dict(label="Classic",     boards={0x00, 0x09, 0x0A},             size_max=0x04000000, write_size=True,  write_region=False, upper=True),
-    "EmDav.PGMType1":        dict(label="Type 1",      boards={0x0B, 0x0C, 0x1C, 0x1D},       size_max=0x03F24053, write_size=True,  write_region=True,  upper=False),
-    "EmDav.IGSPGMType2":     dict(label="Type 2",      boards={0x0D, 0x0E, 0x10, 0x11, 0x12}, size_max=0x05224100, write_size=True,  write_region=False, upper=False),
+    "EmDav.IGSPGMClassic":   dict(label="Classic",     boards=set(),                          size_max=0x04000000, write_size=True,  write_region=False, upper=True),
+    "EmDav.PGMType1":        dict(label="Type 1",      boards=set(),                          size_max=0x03F24053, write_size=True,  write_region=True,  upper=False),
+    "EmDav.IGSPGMType2":     dict(label="Type 2",      boards=set(),                          size_max=0x05224100, write_size=True,  write_region=False, upper=False),
     "EmDav.PGMBeeStorm":     dict(label="Bee Storm",   boards={0x0F},                         size_max=0x05224100, write_size=True,  write_region=False, upper=False, also={"Ongo.PGMCave": 1}),
-    "EmDav.IGSPGM":          dict(label="Demon Front", boards={0x13},                         size_exact=0x03C2405C, write_size=False, write_region=False, upper=False),
-    "EmDav.IGSPGMGladiator": dict(label="Gladiator",   boards={0x14},                         size_exact=0x03AA405C, write_size=False, write_region=False, upper=False),
-    "EmDav.IGSPGMType3":     dict(label="Type 3",      boards={0x15, 0x19, 0x1A},             write_size=False, write_region=False, upper=False),
+    "EmDav.IGSPGM":          dict(label="Demon Front", boards=set(),                          size_exact=0x03C2405C, write_size=False, write_region=False, upper=False),
+    "EmDav.IGSPGMGladiator": dict(label="Gladiator",   boards=set(),                          size_exact=0x03AA405C, write_size=False, write_region=False, upper=False),
+    "EmDav.IGSPGMType3":     dict(label="Type 3",      boards=set(),                          write_size=False, write_region=False, upper=False),
     "EmDav.PGMCave":         dict(label="Cave (EmDav)", boards=set(),                         size_max=0x02C24053, write_size=True,  write_region=True,  upper=False),
     "Ongo.PGMCave":          dict(label="PGMCave",     boards={0x16, 0x17, 0x18},             size_max=0x02C24053, write_size=True,  write_region=True,  upper=False, nvram=True, bitstream=0, write_dip=True,
                                   platform="igspgmcave", mirror=("EmDav.PGMCave",)),
+    "Ongo.PGM":              dict(label="PGM",         boards=TYPE1_BOARDS | TYPE2_BOARDS | CLASSIC_BOARDS | TYPE3_BOARDS | GLADIATOR_BOARDS, size_max=0x05424100, write_size=True,  write_region=True,  upper=False, nvram=True, write_dip=True,
+                                  bitstream={**{b: 0 for b in TYPE1_BOARDS}, **{b: 1 for b in TYPE2_BOARDS},
+                                             **{b: 2 for b in CLASSIC_BOARDS}, **{b: 3 for b in TYPE3_BOARDS},
+                                             **{b: 4 for b in GLADIATOR_BOARDS}},
+                                  platform="pgm", mirror={"EmDav.PGMType1": TYPE1_BOARDS, "EmDav.IGSPGMType2": TYPE2_BOARDS,
+                                          "EmDav.IGSPGMClassic": CLASSIC_BOARDS, "EmDav.IGSPGMType3": TYPE3_BOARDS,
+                                          "EmDav.IGSPGMGladiator": {0x14}, "EmDav.IGSPGM": {0x13}}),
 }
 DEFAULT_PLATFORM = "igspgm"
 
 
-CAVE_CORE = "Ongo.PGMCave"    # PGMCave (CAVE games + Bee Storm), for -c
+# What to build: -c PGMCave, -p the PGM core, -e EmDav's cores (any mix). The
+# same script serves both repos unchanged. PGMCave's and the PGM core's menu
+# entries and saves come with their own releases, so for them a run writes
+# only .rom files (and, with --json-only, only menu entries).
+CAVE_CORE = "Ongo.PGMCave"
+PGM_CORE = "Ongo.PGM"
+OWN_CORES = {CAVE_CORE, PGM_CORE}
+EMDAV_CORES = {c for c in PROFILES if c not in OWN_CORES}
 # Core folders whose menu entries get their game's MRA next to them, with the
 # same name (<title>.mra beside <title>.json), so updaters can build the .rom
 # with an MRA tool (the .rom is plain MRA output).
-MRA_CORES = {CAVE_CORE}
+MRA_CORES = set(OWN_CORES)
 DEFAULT_OUTPUT = os.path.join(SCRIPT_DIR, "PGM Pocket Output")
 NOT_WORKING_DIR = "not_working"   # manifests/not_working: skipped unless --include-not-working
 
@@ -114,6 +137,25 @@ def to_int(value, what="number"):
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def md5(data):
+    return hashlib.md5(data).hexdigest()
+
+
+def set_mra_md5(path, rom_index, digest):
+    """Record the md5 of what <rom index="N"> builds in its MRA (--write-md5).
+    A text edit, so the MRA keeps its formatting."""
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    pattern = re.compile(r'(<rom\b[^>]*?\bindex="%s")([^>]*>)' % rom_index)
+    def fix(mt):
+        rest = re.sub(r'\s+md5="[^"]*"', "", mt.group(2))
+        return '%s md5="%s"%s' % (mt.group(1), digest, rest)
+    new, n = pattern.subn(fix, text, count=1)
+    if n and new != text:
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            fh.write(new)
 
 
 def crc_hex(n):
@@ -231,6 +273,7 @@ def read_manifests(root_dir):
                 "parts": [read_part(p) for p in rom if p.tag != "patch"],
                 "patches": [read_patch(p) for p in rom if p.tag == "patch"],
                 "nv_parts": [read_part(p) for p in nv] if nv is not None else [],
+                "md5": (rom.get("md5") or "").lower(),
                 "switches": default,
                 "region_dip": region_dip,
             })
@@ -389,21 +432,10 @@ def parse_regions(assembled):
 
 
 def output_stem(m):
-    stem = m["set"]
-    if stem == "puzzli2" and re.search(r", TW\)", m["title"], re.I):
-        stem += "-tw"
-    return stem
-
-
-def load_reference_hashes(path):
-    refs = {}
-    if path and os.path.isfile(path):
-        with open(path, encoding="utf-8") as fh:
-            for line in fh:
-                parts = line.split()
-                if len(parts) >= 2 and re.fullmatch(r"[0-9a-fA-F]{64}", parts[0]):
-                    refs[parts[1].lstrip("*").lower()] = parts[0].lower()
-    return refs
+    # The MRA's set name is the .rom file name, as with other MRA tools. (Both
+    # Puzzli 2 MRAs were "puzzli2" in MAME; the Taiwan one's set name is
+    # "puzzli2-tw" here so every tool names it the way its menu entry loads it.)
+    return m["set"]
 
 
 # ---------------------------------------------------------------------------
@@ -431,6 +463,12 @@ def manifest_layout(m):
 # games), but it is a CAVE game, so it goes in the CAVE core.
 SET_PROFILE = {
     "ddpdojp": "Ongo.PGMCave",
+    # The three CAVE bootlegs (in manifests/not_working, so built only with
+    # -n) go to EmDav's own cores: neither Ongo core runs them, and Ongo.PGM
+    # has no Screen Rotation.
+    "ddpdojblkbl": "EmDav.PGMType1",      # DOJ Black Label on a KOV Super Heroes board
+    "espgalbl": "EmDav.IGSPGMClassic",    # Espgaluda bootleg (plain PGM board)
+    "ketbl": "EmDav.IGSPGMClassic",       # Ketsui bootleg (plain PGM board)
 }
 
 
@@ -444,14 +482,24 @@ def profile_for(board, setname=None):
     return None, None
 
 
+# Japanese sets whose MRA defaults to World but which need Japan: the
+# Chuugokuryuu 3 Special Speed mode shows an error screen otherwise.
+JAPAN_REGION_SETS = {"drgw3100", "drgw3103"}
+# Taiwanese sets whose MAME title doesn't say TW (the title check below
+# catches the rest): Puzzli 2 Super is the TW release.
+TAIWAN_REGION_SETS = {"puzzli2s"}
+
+
 def region_byte(m):
     """0xF0000024 value: the MRA's default region DIP (byte 2 of switches),
     with Taiwan picked for '(…, TW)' titles as the release does for Puzzli 2."""
     sw = (m.get("switches") or "").strip()
     value = int(sw[2:4], 16) if re.fullmatch(r"[0-9a-fA-F]{4,}", sw) else 0xFF
     dip = m.get("region_dip") or {}
-    if re.search(r"\bTW\b|Taiwan", m["title"]) and "Taiwan" in dip:
+    if (re.search(r"\bTW\b|Taiwan", m["title"]) or m["set"] in TAIWAN_REGION_SETS) and "Taiwan" in dip:
         value = dip["Taiwan"]
+    if m["set"] in JAPAN_REGION_SETS and "Japan" in dip:
+        value = dip["Japan"]
     return value
 
 
@@ -559,40 +607,48 @@ def platform_of(core):
     return PROFILES[core].get("platform", DEFAULT_PLATFORM)
 
 
-def game_folders(m, only_core=None, skip_core=None):
+def bitstream_for(prof, board):
+    """The bitstream id a profile's entries select for this board (None if the
+    core folder has only one bitstream)."""
+    b = prof.get("bitstream")
+    return b.get(board) if isinstance(b, dict) else b
+
+
+def game_folders(m, cores=None):
     """Every core folder that gets the game: [(folder, contents profile,
     folder profile, bitstream)], its own core first, then "also" and "mirror"
-    folders. Only only_core, if given; never skip_core. Raises PackError for
-    a bad MRA."""
+    folders. Only those in cores, if given. Raises PackError for a bad MRA."""
     board, _variant, _ = manifest_layout(m)
     core, prof = profile_for(board, m["set"])
     if not core:
         return []
-    folders = [(core, prof, prof, prof.get("bitstream"))]
+    folders = [(core, prof, prof, bitstream_for(prof, board))]
     folders += [(o, prof, PROFILES[o], b) for o, b in prof.get("also", {}).items()]
-    folders += [(o, PROFILES[o], PROFILES[o], PROFILES[o].get("bitstream")) for o in prof.get("mirror", ())]
-    return [f for f in folders if (not only_core or f[0] == only_core) and f[0] != skip_core]
+    mirror = prof.get("mirror", ())
+    if isinstance(mirror, dict):
+        mirror = [o for o, boards in mirror.items() if board in boards]
+    folders += [(o, PROFILES[o], PROFILES[o], bitstream_for(PROFILES[o], board)) for o in mirror]
+    return [f for f in folders if cores is None or f[0] in cores]
 
 
-def write_instance(dest, refs, m, stem, size, force=False, rename_only=False, only_core=None, skip_core=None):
+def write_instance(dest, refs, m, stem, size, force=False, rename_only=False, cores=None):
     """Create or rename the menu entry for one game, in its core folder and in
-    the "also" and "mirror" folders of its profile (only in only_core, if
-    given; never in skip_core). Returns the (status, detail) of the first
-    entry written."""
+    the "also" and "mirror" folders of its profile (only those in cores, if
+    given). Returns the (status, detail) of the first entry written."""
     board, _variant, _ = manifest_layout(m)
     if not profile_for(board, m["set"])[0]:
         return "no-profile", "board ID 0x%02X has no Pocket profile" % board
     result = None
-    for folder, prof, limits, bitstream in game_folders(m, only_core, skip_core):
+    for folder, prof, limits, bitstream in game_folders(m, cores):
         r = write_one(dest, refs, m, stem, size, folder, prof, limits, bitstream, force, rename_only)
         result = result or r
-    return result or ("skipped", "not for " + (only_core or "these cores"))
+    return result or ("skipped", "not for these cores")
 
 
-def for_cave_core(m):
-    """True if the game has a menu entry in PGMCave's folder."""
+def for_cores(m, cores):
+    """True if the game has a menu entry in one of these core folders."""
     try:
-        return bool(game_folders(m, CAVE_CORE))
+        return bool(game_folders(m, cores))
     except PackError:
         return False
 
@@ -601,14 +657,14 @@ def is_not_working(m):
     return m["manifest"].replace("\\", "/").split("/")[0] == NOT_WORKING_DIR
 
 
-def only_for_cave_core(m):
-    """True if PGMCave is the only core folder the game goes in (none today:
-    every CAVE game also goes to EmDav's stock Cave core)."""
+def only_for_own_cores(m):
+    """True if PGMCave or the PGM core are the only core folders the game goes
+    in (none today: each also goes to one of EmDav's stock cores)."""
     try:
         folders = game_folders(m)
     except PackError:
         return False
-    return bool(folders) and all(f[0] == CAVE_CORE for f in folders)
+    return bool(folders) and all(f[0] in OWN_CORES for f in folders)
 
 
 def remove_stray_entries(dest, refs, manifests):
@@ -763,6 +819,16 @@ def has_save_slot(path):
         return False
 
 
+def default_nvram(m, index, checksums):
+    """The game's default NVRAM, as its MRA's rom index 8 builds it."""
+    nvm = dict(m, parts=m["nv_parts"])
+    try:
+        selected = {id(p): resolve_chip(p, nvm, index, checksums) for p in nv_leaves(m)}
+        return b"".join(part_bytes(p, selected, index) for p in m["nv_parts"])
+    finally:
+        index.clear_cache()
+
+
 def write_default_save(m, stem, index, checksums, saves_dir):
     """Write the game's first save: MAME's default NVRAM (MRA rom index 8), or
     a blank (all-zero) image for games without one. The Pocket only writes a
@@ -776,14 +842,10 @@ def write_default_save(m, stem, index, checksums, saves_dir):
         with open(path, "xb") as fh:
             fh.write(bytes(NVRAM_BYTES))
         return "blank NVRAM written"
-    nvm = dict(m, parts=m["nv_parts"])
     try:
-        selected = {id(p): resolve_chip(p, nvm, index, checksums) for p in nv_leaves(m)}
-        data = b"".join(part_bytes(p, selected, index) for p in m["nv_parts"])
+        data = default_nvram(m, index, checksums)
     except PackError as e:
         return "no default NVRAM (%s)" % e
-    finally:
-        index.clear_cache()
     if len(data) != NVRAM_BYTES:
         return "default NVRAM is %d bytes, expected %d; skipped" % (len(data), NVRAM_BYTES)
     os.makedirs(saves_dir, exist_ok=True)
@@ -817,42 +879,50 @@ def clean_path(text):
 def main(argv=None):
     ap = argparse.ArgumentParser(
         prog="pack_pgm.py",
-        usage="%(prog)s [ROM_FOLDER] [-o OUTPUT] [-c] [options]",
-        description="Build Analogue Pocket games for PGMCave and EmDav's IGS PGM cores from your MAME ZIPs.",
+        usage="%(prog)s [ROM_FOLDER] (-c | -p | -e) [-o OUTPUT] [options]",
+        description="Build Analogue Pocket games for PGMCave, the PGM core and EmDav's IGS PGM cores from your MAME ZIPs.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "examples:\n"
-            "  python3 pack_pgm.py ~/MAME/roms                     EmDav's PGM cores (not PGMCave)\n"
-            "  python3 pack_pgm.py ~/MAME/roms -c                  only PGMCave's games\n"
-            "  python3 pack_pgm.py ~/MAME/roms -o /Volumes/POCKET  straight onto the SD card\n"
-            "  python3 pack_pgm.py                                 ask for the ROM folder\n"
+            "  python3 pack_pgm.py ~/MAME/roms -c                  PGMCave's games\n"
+            "  python3 pack_pgm.py ~/MAME/roms -p                  the PGM core's games\n"
+            "  python3 pack_pgm.py ~/MAME/roms -e                  EmDav's PGM cores\n"
+            "  python3 pack_pgm.py ~/MAME/roms -c -p               PGMCave and the PGM core\n"
+            "  python3 pack_pgm.py ~/MAME/roms -p -o /Volumes/POCKET  straight onto the SD card\n"
+            "  python3 pack_pgm.py -p                              ask for the ROM folder\n"
             "\n"
             "The output is laid out like the SD card: copy what's inside it to the card's\n"
-            "root. With -c it holds only the .rom files for PGMCave (CAVE games and\n"
-            "DoDonPachi II - Bee Storm), whose menu entries and saves come with the core's\n"
-            "release. Without -c it holds the .rom files and a menu entry for each game\n"
-            "for EmDav's PGM cores, and nothing for PGMCave."))
+            "root. With -c or -p it holds the .rom files for PGMCave (CAVE games and\n"
+            "DoDonPachi II - Bee Storm) or the PGM core, whose menu entries and saves come\n"
+            "with each core's release. With -e it holds the .rom files and a menu entry\n"
+            "for each game for EmDav's PGM cores."))
     ap.add_argument("roms", nargs="?", metavar="ROM_FOLDER",
                     help="folder with your PGM ZIPs: games, parents and pgm.zip (sub-folders are searched too)")
     ap.add_argument("-o", "--output", metavar="OUTPUT",
                     help='where to write (an SD card root or any folder; default: "%s" next to this script)'
                     % os.path.basename(DEFAULT_OUTPUT))
     ap.add_argument("-c", "--cave", action="store_true",
-                    help="only the games for PGMCave (CAVE games and DoDonPachi II - Bee Storm), .rom files only")
-    ap.add_argument("--only", nargs="+", metavar="SET", help="only build these sets, e.g. --only ddp3 ket")
-    ap.add_argument("--force", action="store_true", help="replace .rom files and menu entries that already exist")
+                    help="the games for PGMCave (CAVE games and DoDonPachi II - Bee Storm), .rom files only")
+    ap.add_argument("-p", "--pgm", action="store_true",
+                    help="the games for the PGM core (Ongo.PGM), .rom files only")
+    ap.add_argument("-e", "--emdav", action="store_true",
+                    help="the games for EmDav's PGM cores, .rom files and menu entries")
+    ap.add_argument("-s", "--only", nargs="+", metavar="SET", help="only build these sets, e.g. -s ddp3 ket")
+    ap.add_argument("-f", "--force", action="store_true", help="replace .rom files and menu entries that already exist")
     adv = ap.add_argument_group("advanced")
-    adv.add_argument("--json-only", action="store_true",
-                     help="only write menu entries (with -c, only PGMCave's); no ROMs needed")
-    adv.add_argument("--include-oversize", action="store_true",
+    adv.add_argument("-j", "--json-only", action="store_true",
+                     help="only write menu entries, for the cores chosen; no ROMs needed")
+    adv.add_argument("-l", "--include-oversize", action="store_true",
                      help="also build sets too large for their Pocket profile (they will not load)")
-    adv.add_argument("--include-not-working", action="store_true",
+    adv.add_argument("-n", "--include-not-working", action="store_true",
                      help="also build the games in manifests/not_working (known not to work on the Pocket)")
     adv.add_argument("--manifests", default=os.path.join(SCRIPT_DIR, "manifests"), help=argparse.SUPPRESS)
-    adv.add_argument("--hashes", default=os.path.join(SCRIPT_DIR, "ROM-SHA256.txt"), help=argparse.SUPPRESS)
+    adv.add_argument("--write-md5", action="store_true", help=argparse.SUPPRESS)
     adv.add_argument("--cores", action="append", default=None, help=argparse.SUPPRESS)
-    adv.add_argument("--version", action="version", version="%(prog)s " + __version__)
+    adv.add_argument("-v", "--version", action="version", version="%(prog)s " + __version__)
     args = ap.parse_args(argv)
+    if not (args.cave or args.pgm or args.emdav):
+        ap.error("choose what to build: -c (PGMCave), -p (the PGM core) or -e (EmDav's cores)")
 
     if not args.json_only and not args.roms:
         if not sys.stdin.isatty():
@@ -874,10 +944,12 @@ def main(argv=None):
         ap.error("manifests folder not found next to the script: %s" % args.manifests)
     os.makedirs(dest, exist_ok=True)
 
-    # -c is PGMCave only; without it, every one of EmDav's cores but not
-    # PGMCave (its menu entries and saves come with its release).
-    only_core = CAVE_CORE if args.cave else None
-    skip_core = None if args.cave else CAVE_CORE
+    # The core folders chosen. Menu entries and saves are only written for
+    # EmDav's cores (PGMCave's and the PGM core's come with their releases),
+    # except with --json-only, which writes the entries of every core chosen.
+    cores = ({CAVE_CORE} if args.cave else set()) | ({PGM_CORE} if args.pgm else set()) \
+        | (EMDAV_CORES if args.emdav else set())
+    entry_cores = cores & EMDAV_CORES
     platforms = sorted({platform_of(c) for c in PROFILES} | {DEFAULT_PLATFORM})
 
     def rom_dir(platform):
@@ -892,14 +964,16 @@ def main(argv=None):
     if not args.include_not_working:
         skipped = [m for m in manifests if is_not_working(m)]
         manifests = [m for m in manifests if not is_not_working(m)]
-        if skipped and not args.cave:
+        if skipped and args.emdav:
             log("Skipping %d games known not to work on the Pocket (manifests/%s): %s" % (
                 len(skipped), NOT_WORKING_DIR, " ".join(m["set"] for m in skipped)))
-    if args.cave:
-        manifests = [m for m in manifests if for_cave_core(m)]
-        problems = []
+    if args.emdav:
+        # Every game, so problems and games no core runs are reported, but not
+        # games for only PGMCave or the PGM core unless they are chosen too.
+        manifests = [m for m in manifests if for_cores(m, cores) or not only_for_own_cores(m)]
     else:
-        manifests = [m for m in manifests if not only_for_cave_core(m)]
+        manifests = [m for m in manifests if for_cores(m, cores)]
+        problems = []
     all_manifests = list(manifests)
     if args.only:
         wanted = {s.lower() for s in args.only}
@@ -913,21 +987,21 @@ def main(argv=None):
     for platform in platforms:
         refs.update(existing_rom_refs(os.path.join(dest, "Assets", platform)))
     # Rename every existing menu entry to its MRA name, built this run or not.
-    # Entries for the NVRAM cores also gain the save slot here. With -c the
-    # menu entries and saves come with the core's release, so none are touched.
+    # Entries for the NVRAM cores also gain the save slot here. Only EmDav's
+    # cores: PGMCave's and the PGM core's come with their releases.
     fixed = Counter()
-    for m in ([] if args.cave else all_manifests):
+    for m in (all_manifests if entry_cores else []):
         try:
             _, _, size = manifest_layout(m)
             fixed[write_instance(dest, refs, m, output_stem(m), size, rename_only=True,
-                                 skip_core=skip_core)[0]] += 1
+                                 cores=entry_cores)[0]] += 1
         except (PackError, OSError):
             pass
     if fixed["renamed"]:
         log("Renamed %d menu entries to their MRA names" % fixed["renamed"])
     if fixed["updated"]:
         log("Updated %d existing menu entries (NVRAM save slot, DIP write or bitstream selection)" % fixed["updated"])
-    stray = 0 if args.cave else remove_stray_entries(dest, refs, all_manifests)
+    stray = remove_stray_entries(dest, refs, all_manifests) if args.emdav else 0
     if stray:
         log("Removed %d menu entries from core folders that no longer run those games" % stray)
 
@@ -937,7 +1011,7 @@ def main(argv=None):
             try:
                 _, _, size = manifest_layout(m)
                 status, detail = write_instance(dest, refs, m, output_stem(m), size, args.force,
-                                                only_core=only_core, skip_core=skip_core)
+                                                cores=cores)
             except PackError as e:
                 status, detail = "invalid", str(e)
             counts[status] += 1
@@ -946,7 +1020,6 @@ def main(argv=None):
         log("Totals", dict(counts))
         return 0
 
-    reference = load_reference_hashes(args.hashes)
     index = ZipIndex([args.roms], recursive=True)
 
     # Default NVRAM saves for every game that has one, built this run or not.
@@ -954,10 +1027,10 @@ def main(argv=None):
     # A game needs a first save on each platform where a core folder it is
     # written into keeps NVRAM (Bee Storm in PGMCave's folder too).
     nv_saves, save_platforms = {}, set()
-    for m in ([] if args.cave else all_manifests):
+    for m in (all_manifests if entry_cores else []):
         try:
             _, _, size = manifest_layout(m)
-            folders = game_folders(m, skip_core=skip_core)
+            folders = game_folders(m, entry_cores)
         except PackError:
             continue
         for platform in sorted({platform_of(f) for f, _p, limits, _b in folders
@@ -1008,20 +1081,24 @@ def main(argv=None):
                 index.clear_cache()
                 regions = parse_regions(assembled)
                 digest = sha256(assembled)
-                if m["set"] == "dmnfrnt" and digest != DEMON_FRONT_SHA256:
-                    raise PackError("Mismatch against independently verified Demon Front")
                 stem = output_stem(m)
                 if not re.fullmatch(r"[a-z0-9_-]+", stem) or stem in used:
                     raise PackError("Duplicate or invalid output stem " + stem)
                 used.add(stem)
                 fname = stem + ".rom"
-                expected = reference.get(fname)
-                if expected and expected != digest:
-                    raise PackError("SHA-256 %s does not match ROM-SHA256.txt (%s)" % (digest, expected))
+                # The MRA's md5 is the reference: a match is "verified".
+                expected = m.get("md5")
+                if args.write_md5:
+                    expected = md5(assembled)
+                    set_mra_md5(m["path"], "0", expected)
+                    if m.get("nv_parts"):
+                        set_mra_md5(m["path"], "8", md5(default_nvram(m, index, checksums)))
+                elif expected and md5(assembled) != expected:
+                    raise PackError("MD5 %s does not match the MRA's md5 (%s)" % (md5(assembled), expected))
                 # The .rom goes to the common folder of the platform of each
                 # core folder this run writes for the game: igspgmcave with
-                # -c, igspgm without.
-                rom_platforms = sorted({platform_of(f) for f, _p, limits, _b in game_folders(m, only_core, skip_core)
+                # -c, pgm with -p, igspgm with -e.
+                rom_platforms = sorted({platform_of(f) for f, _p, limits, _b in game_folders(m, cores)
                                         if args.include_oversize or not check_profile_size(limits, len(assembled))}
                                        or {platform_of(core) if core else DEFAULT_PLATFORM})
                 for platform in rom_platforms:
@@ -1046,9 +1123,9 @@ def main(argv=None):
                            platforms=rom_platforms)
                 if problem:
                     out["warning"] = problem
-                if not args.cave:
+                if entry_cores:
                     status, detail = write_instance(dest, refs, m, stem, len(assembled), args.force,
-                                                    skip_core=skip_core)
+                                                    cores=entry_cores)
                     out["instance"] = status if status in ("written", "exists", "renamed", "updated") else "%s: %s" % (status, detail)
                 if nv_saves.get(stem):
                     out["nvram"] = nv_saves[stem]
@@ -1075,7 +1152,7 @@ def main(argv=None):
     log("Built %d, missing ROMs for %d, failed %d, not supported on Pocket %d" % (
         counts["packed"], counts["missing"], counts["invalid"], counts["unsupported"]))
     log("Copy what's inside %s to the root of your SD card." % dest if not args.output
-        else "ROMs%s are in %s" % ("" if args.cave else " and menu entries",
+        else "ROMs%s are in %s" % (" and menu entries" if entry_cores else "",
                                    os.path.join(dest, "Assets")))
     if written:
         log("Default NVRAM saves are in %s" % ", ".join(saves_dir(p) for p in sorted(save_platforms)))

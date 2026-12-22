@@ -1,9 +1,11 @@
 <misterromdescription>
 	<name>Xiyou Shi E Zhuan Super (ver. 103, China, Tencent) (unprotected)</name>
 	<setname>olds103t</setname>
+	<year>1998</year>
+	<manufacturer>bootleg</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|olds.zip|olds103t.zip">
+	<rom index="0" md5="cabe1e3bfb787eb7d7b0b497daf6cc77" address="0x30000000" zip="pgm.zip|olds.zip|olds103t.zip">
 		<!-- REGION_BIOS_PROG_ROM  = 00 -->
 
 		<!-- REGION_BIOS_TILE_ROM  = 01 -->

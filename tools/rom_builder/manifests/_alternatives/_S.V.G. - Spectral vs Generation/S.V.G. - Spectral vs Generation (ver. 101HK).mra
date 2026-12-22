@@ -1,9 +1,11 @@
 <misterromdescription>
-	<name>S.V.G. - Spectral vs Generation (ver. 101HK)</name>
+	<name>S.V.G. - Spectral vs Generation / Sheng Mo Shiji (M68k label V101HK) (ARM label V101HK, ROM 06/20/05 S.V.G V100)</name>
 	<setname>svghk</setname>
+	<year>2005</year>
+	<manufacturer>IGS / Idea Factory</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>horizontal</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ff04">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -16,17 +18,17 @@
 		<dip name="Debug" bits="7" ids="On,Off"/>
 		<dip name="Region" bits="8,15" ids="China,Taiwan,Japan (AMI),Korea,Hong Kong,Spanish Territ.,World,Don't Change" values="0,1,2,3,4,5,6,255"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|svg.zip|svghk.zip">
+	<rom index="0" md5="ac3806f752d707c1faafb619a8da04a2" address="0x30000000" zip="pgm.zip|svg.zip|svghk.zip">
 		<!-- SYSTEM INFO (game id = 21) -->
 		<part>15 01</part>
 
 		<!-- BIOS PROG / TILE / MUSIC -->
 		<part>00 00020000 00000000</part>
-		<part name="pgm_p02s.u20"/>
+		<part name="pgm_p02s.u20" crc="78c15fa2"/>
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (68k, plaintext) -->
 		<part>03 00080000 00100000</part>
@@ -55,12 +57,15 @@
 
 		<!-- IGS027A INTERNAL ARM ROM: synthesized 0x188 execute-only area
 		     (NO_DUMP on hardware; reconstructed as MAME does) followed by the
-		     real dumped internal-ROM body at 0x188.  Total 0x4000. -->
+		     real dumped internal-ROM body at 0x188.  Total 0x4000.
+		     Ongo: this set runs MAME's init_svgpcb, so the execute-only area is
+		     MAME's is_svg=0 version (FIQ -> 0x08000010, startup jumps to the
+		     external ROM), not S.V.G. 200's as in MiSTer's MRA. -->
 		<part>09 00004000 00000000</part>
 		<part>
 			0A 00 00 EA FE FF FF EA FE FF FF EA FE FF FF EA
 			FE FF FF EA FE FF FF EA FE FF FF EA 00 F0 9F E5
-			38 00 00 08 38 00 00 08 FE FF FF EA FE FF FF EA
+			10 00 00 08 10 00 00 08 FE FF FF EA FE FF FF EA
 			D2 00 A0 E3 00 F0 21 E1 01 40 A0 E3 06 4B 84 E2
 			FA 0C A0 E3 04 D8 80 E0 D1 00 A0 E3 00 F0 21 E1
 			F6 0C A0 E3 04 D8 80 E0 D7 00 A0 E3 00 F0 21 E1
@@ -77,7 +82,7 @@
 			13 00 A0 E3 00 F0 21 E1 04 E0 9D E4 1E FF 2F E1
 			D1 00 A0 E3 00 F0 21 E1 B8 D0 9F E5 D3 00 A0 E3
 			00 F0 21 E1 B0 D0 9F E5 B8 10 9F E5 00 00 A0 E3
-			00 00 81 E5 B0 F0 9F E5 FE FF FF EA FE FF FF EA
+			00 00 81 E5 02 F3 A0 E3 FE FF FF EA FE FF FF EA
 			FE FF FF EA FE FF FF EA FE FF FF EA FE FF FF EA
 			1E FF 2F E1 FE FF FF EA FE FF FF EA FE FF FF EA
 			FE FF FF EA FE FF FF EA FE FF FF EA FE FF FF EA

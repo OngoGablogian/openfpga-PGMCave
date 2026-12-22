@@ -1,9 +1,11 @@
 <misterromdescription>
 	<name>DoDonPachi Dai-Ou-Jou Black Label (Japan, 2002.10.07 Black Ver)</name>
 	<setname>ddpdojblkb</setname>
+	<year>2002</year>
+	<manufacturer>Cave (AMI license)</manufacturer>
 	<rbf>IGSPGM</rbf>
 	<rotation>vertical</rotation>
-	<mameversion>288</mameversion>
+	<mameversion>0289</mameversion>
 	<buttons default="B,A,X,Y,Start,Select,L,R" names="A,B,C,D,-,-,Start,Coin,Pause,SS"/>
 	<switches default="ffff">
 		<dip name="Service Mode" bits="0" ids="On,Off"/>
@@ -15,7 +17,7 @@
 		<dip name="Unused 2" bits="6" ids="On,Off"/>
 		<dip name="Debug" bits="7" ids="On,Off"/>
 	</switches>
-	<rom index="0" address="0x30000000" zip="pgm.zip|ddpdojblkb.zip|ddp3.zip">
+	<rom index="0" md5="ee6fe027f4f383f43c9982a38ee1ddf4" address="0x30000000" zip="pgm.zip|ddpdojblkb.zip|ddp3.zip">
 		<!-- SYSTEM INFO (game id = 24) -->
 		<part>18 00</part>
 
@@ -25,11 +27,11 @@
 
 		<!-- BIOS TILE -->
 		<part>01 00200000 00000000</part>
-		<part name="pgm_t01s.rom"/>
+		<part name="pgm_t01s.rom" crc="1a7123a0"/>
 
 		<!-- BIOS MUSIC -->
 		<part>02 00200000 00000000</part>
-		<part name="pgm_m01s.rom"/>
+		<part name="pgm_m01s.rom" crc="45ae7159"/>
 
 		<!-- CART PROG (68k, encrypted; decrypted in RTL) -->
 		<part>03 00200000 00100000</part>
@@ -95,7 +97,7 @@
 		</part>
 		<part repeat="15792">00</part>
 	</rom>
-	<rom index="8" zip="pgm.zip|ddpdojblkb.zip|ddp3.zip">
+	<rom index="8" md5="339072ce06128033176ea185e0885322" zip="pgm.zip|ddpdojblkb.zip|ddp3.zip">
 		<part name="ddp3blk_defaults.nv" crc="a1651904"/>
 	</rom>
 	<nvram index="8" size="131072"/>
